@@ -1,0 +1,189 @@
+.move-rating {
+  background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--bg) 100%);
+  border: 1.5px solid rgba(124, 58, 237, 0.2);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  animation: slideIn 0.3s ease-out;
+}
+
+.move-rating h3 {
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.move-notation {
+  color: var(--primary);
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.rating-section {
+  margin-bottom: 1.5rem;
+}
+
+.rating-section label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stars {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.star {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: all 0.2s ease;
+}
+
+.star:hover {
+  opacity: 0.7;
+  transform: scale(1.2);
+}
+
+.star.active {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+.rating-label {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.feedback-section {
+  margin-bottom: 1.5rem;
+}
+
+.feedback-section label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.feedback-section textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: var(--card-bg);
+  resize: vertical;
+  min-height: 80px;
+  transition: all 0.3s ease;
+}
+
+.feedback-section textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+.char-count {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: right;
+}
+
+.btn-save-rating {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.btn-save-rating:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+}
+
+.btn-save-rating:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rating-saved {
+  background-color: var(--card-bg);
+  border: 1.5px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.rating-saved p {
+  color: var(--success);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.saved-rating {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin: 0.75rem 0;
+}
+
+.saved-feedback {
+  color: var(--text-light);
+  font-style: italic;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background-color: var(--bg);
+  border-radius: 6px;
+}
+
+.btn-next {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-next:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .move-rating {
+    padding: 1rem;
+  }
+
+  .stars {
+    gap: 0.25rem;
+  }
+
+  .star {
+    font-size: 1.5rem;
+  }
+
+  .feedback-section textarea {
+    font-size: 0.9rem;
+    min-height: 100px;
+  }
+}

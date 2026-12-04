@@ -162,6 +162,31 @@
   }
 }
 
+.rating-toggle {
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: var(--bg);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.rating-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rating-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
 @media (max-width: 768px) {
   .game-review h1 {
     font-size: 2rem;

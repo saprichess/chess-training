@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { Chess } from 'chess.js'
 import ChessBoard from '../components/ChessBoard'
 import MoveAnalysis from '../components/MoveAnalysis'
+import MoveRating from '../components/MoveRating'
+import { sounds } from '../utils/sounds'
 import './GameReview.css'
 
 interface GameReviewProps {
@@ -26,6 +28,7 @@ export default function GameReview({ username }: GameReviewProps) {
   const [currentMoveIndex, setCurrentMoveIndex] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [enableRatings, setEnableRatings] = useState(false)
 
   useEffect(() => {
     if (username) {
@@ -117,7 +120,22 @@ export default function GameReview({ username }: GameReviewProps) {
               </button>
             </div>
 
-            {currentMove && <MoveAnalysis move={currentMove} fen={chess.fen()} />}
+            <div className="rating-toggle">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={enableRatings}
+                  onChange={(e) => {
+                    sounds.playClick()
+                    setEnableRatings(e.target.checked)
+                  }}
+                />
+                ⭐ Évaluer les coups
+              </label>
+            </div>
+
+            {currentMove && enableRatings && <MoveRating moveNumber={currentMoveIndex + 1} move={currentMove} />}
+            {currentMove && !enableRatings && <MoveAnalysis move={currentMove} fen={chess.fen()} />}
           </div>
         )}
       </div>
