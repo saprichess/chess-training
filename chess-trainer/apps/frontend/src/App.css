@@ -2,15 +2,11 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #F8FAFC 0%, #EDE9FE 100%);
+  background: var(--bg);
+  color: var(--text);
   transition: background 0.3s ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .app {
-    background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
-  }
-}
 
 .main-content {
   flex: 1;

@@ -1,0 +1,182 @@
+.settings {
+  min-height: 100vh;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.settings h1 {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+.settings-card {
+  background-color: var(--card-bg);
+  border: 1.5px solid rgba(124, 58, 237, 0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.settings-card h2 {
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.theme-btn {
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+  border-color: white;
+}
+
+.theme-btn.active {
+  border-color: white;
+  box-shadow: 0 0 20px currentColor;
+}
+
+.pieces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1rem;
+}
+
+.piece-btn {
+  padding: 1rem;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.piece-btn:hover {
+  border-color: var(--primary);
+  background-color: var(--card-bg);
+  transform: translateY(-4px);
+}
+
+.piece-btn.active {
+  border-color: var(--primary);
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.pieces {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.piece-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.language-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lang-btn {
+  padding: 1rem;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lang-btn:hover {
+  border-color: var(--primary);
+  background-color: var(--card-bg);
+  transform: translateX(4px);
+}
+
+.lang-btn.active {
+  border-color: var(--primary);
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.current-user {
+  padding: 1rem;
+  background-color: var(--bg);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.btn-logout,
+.btn-change-profile {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 0.75rem;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.btn-logout:hover,
+.btn-change-profile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+}
+
+@media (max-width: 768px) {
+  .settings h1 {
+    font-size: 2rem;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .themes-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pieces-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

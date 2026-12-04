@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Chess } from 'chess.js'
+import { useEffect, useMemo, useState } from 'react'
+import { Chess, type Square } from 'chess.js'
+
+const PIECES: Record<string, string> = {
+  wk: '♔', wq: '♕', wr: '♖', wb: '♗', wn: '♘', wp: '♙',
+  bk: '♚', bq: '♛', br: '♜', bb: '♝', bn: '♞', bp: '♟\uFE0E'
+}
+import { usePreferences, PIECE_MODELS } from '../context/PreferencesContext'
 import './ChessBoard.css'
 
 interface ChessBoardProps {
@@ -7,22 +13,46 @@ interface ChessBoardProps {
   moveIndex: number
 }
 
+const ORDER = ['k', 'q', 'r', 'b', 'n', 'p']
+
+// Glyphes du style choisi dans Settings (ordre roi, dame, tour, fou, cavalier, pion)
+function glyphFor(model: string, color: string, type: string) {
+  const set = Array.from((PIECE_MODELS[model as keyof typeof PIECE_MODELS] || '').replace(/\s/g, ''))
+  if (set.length === 6) return set[ORDER.indexOf(type)]
+  return PIECES[color + type]
+}
+
 export default function ChessBoard({ pgn, moveIndex }: ChessBoardProps) {
-  const [fen, setFen] = useState('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')
+  const { preferences } = usePreferences()
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null)
   const [legalMoves, setLegalMoves] = useState<string[]>([])
 
-  useEffect(() => {
+  // Position affichée : après le coup `moveIndex` (PGN) ou FEN directe (puzzles)
+  const fen = useMemo(() => {
     const chess = new Chess()
-    if (pgn) {
-      chess.loadPgn(pgn)
+    try {
+      if (pgn && pgn.includes('/') && !pgn.includes('[')) {
+        chess.load(pgn)
+      } else if (pgn) {
+        const full = new Chess()
+        full.loadPgn(pgn)
+        const history = full.history()
+        for (const san of history.slice(0, moveIndex + 1)) chess.move(san)
+      }
+    } catch {
+      /* position invalide : on garde ce qui est chargé */
     }
-    setFen(chess.fen())
+    return chess.fen()
   }, [pgn, moveIndex])
+
+  useEffect(() => {
+    setSelectedSquare(null)
+    setLegalMoves([])
+  }, [fen])
 
   const handleSquareClick = (square: string) => {
     const chess = new Chess(fen)
-    const moves = chess.moves({ square, verbose: true })
+    const moves = chess.moves({ square: square as Square, verbose: true })
 
     if (moves.length > 0) {
       setSelectedSquare(square)
@@ -38,6 +68,7 @@ export default function ChessBoard({ pgn, moveIndex }: ChessBoardProps) {
     const isLight = (file + rank) % 2 === 0
     const isSelected = selectedSquare === square
     const isLegalMove = legalMoves.includes(square)
+    const piece = new Chess(fen).get(square as Square)
 
     return (
       <div
@@ -47,6 +78,11 @@ export default function ChessBoard({ pgn, moveIndex }: ChessBoardProps) {
         }`}
         onClick={() => handleSquareClick(square)}
       >
+        {piece && (
+          <span className={`piece ${piece.color === 'w' ? 'white-piece' : 'black-piece'}`}>
+            {glyphFor(preferences.pieceModel, piece.color, piece.type)}
+          </span>
+        )}
         {isLegalMove && <div className="legal-dot" />}
       </div>
     )

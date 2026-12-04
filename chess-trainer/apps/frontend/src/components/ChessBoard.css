@@ -1,7 +1,8 @@
 .chessboard-container {
   margin-bottom: 2rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 .chessboard {
@@ -87,6 +88,7 @@
   justify-content: center;
   margin-top: 1rem;
   max-width: 500px;
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -119,4 +121,24 @@
   .board-labels {
     max-width: 100%;
   }
+}
+
+.piece {
+  font-size: 2.6rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.white-piece {
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.black-piece {
+  color: #1a1a1a;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.legal-dot {
+  position: absolute;
 }

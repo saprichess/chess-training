@@ -47,6 +47,9 @@ export default function Navbar({ username }: NavbarProps) {
               <li>
                 <Link to="/puzzles" onClick={handleNavClick}>Puzzles</Link>
               </li>
+              <li>
+                <Link to="/settings" onClick={handleNavClick}>⚙️ Settings</Link>
+              </li>
             </>
           )}
           <li className="user-info">

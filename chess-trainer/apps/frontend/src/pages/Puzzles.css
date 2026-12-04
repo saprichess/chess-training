@@ -53,6 +53,7 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-size: 0.85rem;
+  color: var(--text);
 }
 
 .filter-btn:hover {

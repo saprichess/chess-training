@@ -11,6 +11,10 @@ class SoundSystem {
 
   // Click léger et satisfaisant
   playClick() {
+    try { this._playClick() } catch { /* audio unavailable */ }
+  }
+
+  private _playClick() {
     const ctx = this.initAudioContext()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
@@ -30,6 +34,10 @@ class SoundSystem {
 
   // Whoosh de navigation
   playNavigate() {
+    try { this._playNavigate() } catch { /* audio unavailable */ }
+  }
+
+  private _playNavigate() {
     const ctx = this.initAudioContext()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
@@ -49,6 +57,10 @@ class SoundSystem {
 
   // Pop satisfaisant (succès, puzzle résolu)
   playSuccess() {
+    try { this._playSuccess() } catch { /* audio unavailable */ }
+  }
+
+  private _playSuccess() {
     const ctx = this.initAudioContext()
 
     // Deux notes pour un effet pop
@@ -75,6 +87,10 @@ class SoundSystem {
 
   // Coin drop (pièce d'échecs)
   playPieceDrop() {
+    try { this._playPieceDrop() } catch { /* audio unavailable */ }
+  }
+
+  private _playPieceDrop() {
     const ctx = this.initAudioContext()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
@@ -94,6 +110,10 @@ class SoundSystem {
 
   // Ding (notification, puzzle résolu)
   playDing() {
+    try { this._playDing() } catch { /* audio unavailable */ }
+  }
+
+  private _playDing() {
     const ctx = this.initAudioContext()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
@@ -111,6 +131,10 @@ class SoundSystem {
 
   // Buzz d'erreur
   playError() {
+    try { this._playError() } catch { /* audio unavailable */ }
+  }
+
+  private _playError() {
     const ctx = this.initAudioContext()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
