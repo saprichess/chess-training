@@ -1,0 +1,191 @@
+.game-review {
+  min-height: 100vh;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.game-review h1 {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.review-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+}
+
+.games-list {
+  background-color: var(--card-bg);
+  border: 1.5px solid rgba(124, 58, 237, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: fit-content;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.games-list h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.games {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.game-item {
+  padding: 1rem;
+  border: 1.5px solid rgba(124, 58, 237, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: var(--bg);
+}
+
+.game-item:hover {
+  border-color: var(--primary-light);
+  background-color: var(--card-bg);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.1);
+  transform: translateX(4px);
+}
+
+.game-item.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--card-bg) 100%);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.2);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.result {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.time {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+.players {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.white, .black {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.review-board {
+  background-color: var(--card-bg);
+  border: 1.5px solid rgba(124, 58, 237, 0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.controls button {
+  padding: 0.75rem 1.5rem;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+}
+
+.controls button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.move-counter {
+  font-weight: 700;
+  color: var(--text);
+  min-width: 150px;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  background: var(--primary-lighter);
+  border-radius: 10px;
+}
+
+@media (max-width: 1024px) {
+  .review-container {
+    grid-template-columns: 1fr;
+  }
+
+  .games-list {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-review h1 {
+    font-size: 2rem;
+  }
+
+  .review-container {
+    grid-template-columns: 1fr;
+  }
+
+  .games-list {
+    max-height: none;
+  }
+
+  .review-board {
+    padding: 1.5rem;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .controls button {
+    flex: 1;
+    min-width: 100px;
+  }
+}

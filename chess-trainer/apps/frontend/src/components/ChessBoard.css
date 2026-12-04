@@ -1,0 +1,122 @@
+.chessboard-container {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  max-width: 500px;
+  width: 100%;
+  border: 8px solid #3D2817;
+  border-radius: 8px;
+  box-shadow:
+    0 20px 60px rgba(124, 58, 237, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #D4A574 0%, #C8956A 100%);
+  overflow: hidden;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.square.light {
+  background: linear-gradient(135deg, #F0E6D2 0%, #E8DCBE 100%);
+}
+
+.square.dark {
+  background: linear-gradient(135deg, #B4A582 0%, #9E9471 100%);
+}
+
+.square:active {
+  transform: scale(0.98);
+}
+
+.square.selected {
+  box-shadow: inset 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+.square.selected.light {
+  background: linear-gradient(135deg, #E5D5FF 0%, #DCC8FF 100%);
+}
+
+.square.selected.dark {
+  background: linear-gradient(135deg, #9D7DD4 0%, #8A6BB0 100%);
+}
+
+.legal-dot {
+  width: 14px;
+  height: 14px;
+  background-color: rgba(124, 58, 237, 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.square.selected .legal-dot {
+  width: 22px;
+  height: 22px;
+  background-color: rgba(124, 58, 237, 0.8);
+}
+
+.board-labels {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.file-labels {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0;
+  width: 100%;
+}
+
+.label {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .chessboard {
+    max-width: 100%;
+    border-width: 6px;
+  }
+
+  .square {
+    font-size: 1.8rem;
+  }
+
+  .board-labels {
+    max-width: 100%;
+  }
+}

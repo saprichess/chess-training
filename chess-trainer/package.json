@@ -1,0 +1,16 @@
+{
+  "name": "chess-trainer",
+  "version": "1.0.0",
+  "description": "Chess training app with chess.com integration and AI analysis",
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/backend\" \"npm run dev -w apps/frontend\"",
+    "build": "npm run build -w apps/backend && npm run build -w apps/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
